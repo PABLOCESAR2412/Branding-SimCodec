@@ -55,4 +55,29 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
+
+    // 4. Copy URL logic for Logo cards
+    const btnCopyUrls = document.querySelectorAll('.btn-copy-url');
+    
+    btnCopyUrls.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const url = btn.getAttribute('data-url');
+            
+            navigator.clipboard.writeText(url).then(() => {
+                const originalText = btn.textContent;
+                btn.textContent = '¡Copiado!';
+                btn.style.color = 'var(--brand-secondary)';
+                btn.style.borderColor = 'var(--brand-secondary)';
+                
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.style.color = '';
+                    btn.style.borderColor = '';
+                }, 2000);
+            }).catch(err => {
+                console.error('Error copying text: ', err);
+            });
+        });
+    });
 });
